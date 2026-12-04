@@ -125,4 +125,10 @@ footer :focus-visible{outline-color:#fff;border-radius:50%}
  .soc{gap:16px}
  .soc>*{width:48px;height:48px}
 }
+/* à propos, mobile : cadrage resserré sur les deux garçons et l'ordinateur, voile allégé sur le sujet */
+@media (max-width:600px){
+ .intro{--shot:clamp(280px,84vw,430px);padding-top:calc(var(--shot) - 72px)}
+ .intro-bg{height:var(--shot);object-position:48% 50%}
+ .intro::after{background:linear-gradient(180deg,rgba(7,29,68,0) calc(var(--shot) - 130px),rgba(7,29,68,.7) calc(var(--shot) - 64px),#071d44 calc(var(--shot) - 6px))}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
