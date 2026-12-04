@@ -9,7 +9,7 @@ const { t } = useI18n()
 <template>
   <footer>
     <div class="wrap">
-      <div class="fi"><b>© IARINARIVO DIGITAL HUB</b><span>{{ t.footer.tag }}</span></div>
+      <div class="fi"><b>© {{ new Date().getFullYear() }} - IARINARIVO DIGITAL HUB</b><span>{{ t.footer.tag }}</span></div>
       <div class="soc">
         <a v-if="SOCIAL.facebook" class="fb" :href="SOCIAL.facebook" target="_blank" rel="noopener" :aria-label="t.footer.fbOn">
           <AppIcon name="facebook" />
