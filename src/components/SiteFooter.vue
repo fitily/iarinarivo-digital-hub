@@ -9,16 +9,16 @@ const { t } = useI18n()
 <template>
   <footer>
     <div class="wrap">
-      <div><b>© IARINARIVO DIGITAL HUB</b> &nbsp;·&nbsp; {{ t.footer.tag }}</div>
+      <div class="fi"><b>© IARINARIVO DIGITAL HUB</b><span>{{ t.footer.tag }}</span></div>
       <div class="soc">
-        <a v-if="SOCIAL.facebook" :href="SOCIAL.facebook" target="_blank" rel="noopener" :aria-label="t.footer.fbOn">
+        <a v-if="SOCIAL.facebook" class="fb" :href="SOCIAL.facebook" target="_blank" rel="noopener" :aria-label="t.footer.fbOn">
           <AppIcon name="facebook" />
         </a>
-        <span v-else :title="t.footer.fb" role="img" :aria-label="t.footer.fb"><AppIcon name="facebook" /></span>
-        <a v-if="SOCIAL.linkedin" :href="SOCIAL.linkedin" target="_blank" rel="noopener" :aria-label="t.footer.liOn">
+        <span v-else class="fb" :title="t.footer.fb" role="img" :aria-label="t.footer.fb"><AppIcon name="facebook" /></span>
+        <a v-if="SOCIAL.linkedin" class="li" :href="SOCIAL.linkedin" target="_blank" rel="noopener" :aria-label="t.footer.liOn">
           <AppIcon name="linkedin" />
         </a>
-        <span v-else :title="t.footer.li" role="img" :aria-label="t.footer.li"><AppIcon name="linkedin" /></span>
+        <span v-else class="li" :title="t.footer.li" role="img" :aria-label="t.footer.li"><AppIcon name="linkedin" /></span>
       </div>
     </div>
   </footer>
