@@ -13,6 +13,26 @@ const onMedia = (e) => { isMobile.value = e.matches }
 onMounted(() => media.addEventListener('change', onMedia))
 onBeforeUnmount(() => media.removeEventListener('change', onMedia))
 
+// Mobile : détail fermé au départ, ouvert/fermé par clic. Desktop : toujours visible.
+const expanded = ref(!media.matches)
+const visible = computed(() => !isMobile.value || expanded.value)
+const isActive = (i) => visible.value && selected.value === i
+
+function select(i) {
+  if (isMobile.value && isActive(i)) { expanded.value = false; return }
+  const wasClosed = !visible.value
+  selected.value = i
+  expanded.value = true
+  // Rien à faire disparaître : le détail est placé directement sous la carte
+  if (wasClosed) { anchor.value = i; scrollToCard() }
+}
+
+async function scrollToCard() {
+  await nextTick()
+  // La carte reste visible sous le header, avec son détail juste en dessous
+  document.getElementById('tab-' + anchor.value)?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+}
+
 // Carte sous laquelle le détail est placé : mise à jour seulement après le fondu de sortie
 const anchor = ref(0)
 
@@ -24,14 +44,11 @@ const entries = computed(() => {
 })
 const tabIds = computed(() => t.value.services.items.map((_, i) => 'tab-' + i).join(' '))
 
-async function moveDetail() {
+function moveDetail() {
   // Un changement de langue rejoue le fondu : ne rien déplacer ni faire défiler
   if (anchor.value === selected.value) return
   anchor.value = selected.value
-  if (!isMobile.value) return
-  await nextTick()
-  // La carte reste visible sous le header, avec son détail juste en dessous
-  document.getElementById('tab-' + anchor.value)?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  if (isMobile.value) scrollToCard()
 }
 </script>
 
@@ -50,8 +67,9 @@ async function moveDetail() {
       <div role="tablist" :aria-owns="tabIds"></div>
       <div class="grid">
         <template v-for="e in entries" :key="e.key">
-          <button v-if="e.s" :id="'tab-' + e.i" class="card" :class="{ on: selected === e.i }"
-                  role="tab" :aria-selected="selected === e.i" aria-controls="detail" @click="selected = e.i">
+          <button v-if="e.s" :id="'tab-' + e.i" class="card" :class="{ on: isActive(e.i) }"
+                  role="tab" :aria-selected="isActive(e.i)" :aria-expanded="isMobile ? isActive(e.i) : undefined"
+                  :aria-controls="visible ? 'detail' : undefined" @click="select(e.i)">
             <div class="ic"><AppIcon :name="e.s.icon" /></div>
             <h3>{{ e.s.name }}</h3>
             <p>{{ e.s.short }}</p>
@@ -60,7 +78,7 @@ async function moveDetail() {
 
           <div v-else class="detail-slot">
             <transition name="fade" mode="out-in" @after-leave="moveDetail">
-              <div id="detail" :key="selected + t.services.items[selected].name" class="detail"
+              <div v-if="visible" id="detail" :key="selected + t.services.items[selected].name" class="detail"
                    role="tabpanel" :aria-labelledby="'tab-' + selected" aria-live="polite">
                 <h3>{{ t.services.items[selected].name }}</h3>
                 <p>{{ t.services.items[selected].long }}</p>
