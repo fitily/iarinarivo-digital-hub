@@ -5,7 +5,9 @@ export const CONTACT = {
   phone: '+261381389790', // format international pour tel:
   email: 'contact@idh.mg',
   whatsapp: '261381389790', // format wa.me (sans + ni espaces)
-  mapsQuery: 'Iarinarivo Ambohidratrimo Madagascar'
+  mapsUrl: 'https://maps.app.goo.gl/aGPDgfqJNcEe4oFd8', // lien officiel du siège
+  // Point GPS 'latitude,longitude' du lien ci-dessus : la carte s'affiche dès qu'il est renseigné
+  mapsCoords: ''
 }
 
 // Renseignez les URL officielles : les icônes deviennent alors cliquables.
