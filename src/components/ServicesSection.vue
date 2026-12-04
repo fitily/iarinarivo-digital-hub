@@ -10,9 +10,13 @@ const selected = ref(0)
 <template>
   <section id="services" aria-labelledby="sv">
     <div class="wrap">
-      <div class="eye">{{ t.services.eyebrow }}</div>
-      <h2 id="sv">{{ t.services.title }}</h2>
-      <p class="sub">{{ t.services.intro }}</p>
+      <div class="shead">
+        <div>
+          <div class="eye">{{ t.services.eyebrow }}</div>
+          <h2 id="sv">{{ t.services.title }}</h2>
+        </div>
+        <p>{{ t.services.intro }}</p>
+      </div>
 
       <div class="grid" role="tablist">
         <button v-for="(s, i) in t.services.items" :key="i" class="card" :class="{ on: selected === i }"

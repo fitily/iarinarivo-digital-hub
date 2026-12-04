@@ -13,36 +13,43 @@ const links = ['about', 'services', 'contact']
 
 const go = (id) => { open.value = false; scrollToId(id) }
 
+const onKey = (e) => { if (e.key === 'Escape') open.value = false }
+
 let io
 onMounted(() => {
+  window.addEventListener('keydown', onKey)
   io = new IntersectionObserver(
     (entries) => entries.forEach((e) => { if (e.isIntersecting) active.value = e.target.id }),
     { rootMargin: '-45% 0px -50% 0px' }
   )
   links.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el) })
 })
-onBeforeUnmount(() => io && io.disconnect())
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey)
+  if (io) io.disconnect()
+})
 </script>
 
 <template>
   <header>
     <div class="wrap bar">
       <a class="logo" href="#app" aria-label="IARINARIVO DIGITAL HUB" @click.prevent="go('app')">
-        <img :src="logo" alt="IARINARIVO DIGITAL HUB" width="54" height="54" />
+        <img :src="logo" alt="IARINARIVO DIGITAL HUB" width="46" height="46" />
+        <span aria-hidden="true">IARINARIVO DIGITAL HUB</span>
       </a>
-      <button class="burger" :aria-expanded="open" :aria-label="t.menu" @click="open = !open">
-        <AppIcon :name="open ? 'close' : 'menu'" />
-      </button>
-      <nav :class="{ open }" aria-label="Navigation">
+      <nav id="menu" :class="{ open }" aria-label="Navigation">
         <a v-for="id in links" :key="id" class="l" :class="{ on: active === id }"
            :href="'#' + id" @click.prevent="go(id)">{{ t.nav[id] }}</a>
-        <div class="lang" role="group" aria-label="Langue / Language">
-          <button v-for="l in LANGUAGES" :key="l.code" :class="{ on: lang === l.code }"
-                  :aria-pressed="lang === l.code" :title="l.name" @click="setLang(l.code)">
-            {{ l.label }}
-          </button>
-        </div>
       </nav>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button v-for="l in LANGUAGES" :key="l.code" :class="{ on: lang === l.code }"
+                :aria-pressed="lang === l.code" :title="l.name" @click="setLang(l.code)">
+          {{ l.label }}
+        </button>
+      </div>
+      <button class="burger" :aria-expanded="open" :aria-label="t.menu" aria-controls="menu" @click="open = !open">
+        <AppIcon :name="open ? 'close' : 'menu'" />
+      </button>
     </div>
   </header>
 </template>
