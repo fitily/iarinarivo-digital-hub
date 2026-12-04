@@ -16,7 +16,7 @@ export default {
   "about": {
     "eyebrow": "À propos de nous",
     "title": "Faire du digital un moteur de possibilités.",
-    "text": "IARINARIVO DIGITAL HUB est un espace de services, de formation et d’accompagnement numérique situé à Iarinarivo. Notre mission est de faciliter l’accès aux outils numériques et aux nouvelles technologies pour tous, tout en contribuant au développement de la communauté locale.",
+    "text": "IARINARIVO DIGITAL HUB facilite l’accès aux services, formations et technologies numériques pour tous, au service du développement local.",
     "pillars": [
       {
         "icon": "bulb",

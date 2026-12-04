@@ -1,6 +1,6 @@
 // Coordonnées et liens du site – à modifier ici uniquement.
 export const CONTACT = {
-  address: 'Lot IR 019 Iarinarivo Ambohidratrimo 105, Anatananarivo, MADAGASCAR',
+  address: 'Lot IR 019 Iarinarivo Ambohidratrimo 105, Antananarivo, MADAGASCAR',
   phoneLabel: '+261 (0) 38 13 897 90',
   phone: '+261381389790', // format international pour tel:
   email: 'fitilymihoitra@gmail.com',
